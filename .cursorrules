@@ -1,0 +1,66 @@
+# Cursor Rules for Nariksha Pads Project
+
+**Purpose:** Keep the codebase consistent when using AI in Cursor. These rules are authoritative.
+
+## General Rules
+
+1. **Single-responsibility components**; prefer composition over props explosion.
+2. **TypeScript everywhere**; no implicit `any`.
+3. **Exports**: default export for React components; named exports for helpers.
+4. **UI** uses **shadcn/ui** primitives; wrap in `/components/UI` if custom styling is repeated.
+5. **Animations**: only framer-motion; must respect `prefers-reduced-motion`.
+6. **Carousels**: use `embla-carousel-react` wrapper components; keyboard accessible.
+7. **Charts**: `recharts` with descriptive `aria-label` and `title`.
+8. **Forms**: `react-hook-form + zod`; no uncontrolled side effects.
+9. **Styling**: Tailwind + `cn()` helper; avoid long unreadable class strings — split across lines.
+10. **Assets**: place in `/assets/images|videos`; reference via import, not absolute URLs (unless CDN).
+
+## File Hygiene
+
+* Keep component file size < 200 lines where possible; extract subcomponents.
+* Co-locate styles and tests if added later (`Component.test.tsx`).
+* Avoid default exports for utilities; prefer named.
+
+## Accessibility
+
+* All interactive elements have discernible text and focus ring.
+* Carousels: arrows with `aria-label`, pagination with `aria-current` on active.
+* Provide alt text; decorative images use empty alt.
+
+## Performance
+
+* Lazy-load heavy sections (Testimonials videos, Charts).
+* Avoid re-renders: memoize pure components when heavy.
+* Use `AspectRatio` to prevent CLS.
+
+## Commits & PRs
+
+* Conventional commits: `feat:`, `fix:`, `chore:`, `refactor:`, `docs:`.
+* One feature per PR; include screenshots for UI.
+
+## Code Style
+
+* ESLint + Prettier must pass.
+* No inline `style` unless necessary; prefer Tailwind classes.
+* Keep props sorted; destructure at top.
+
+## Content & Config
+
+* All textual content lives in `/config/content.ts` & `/config/site.ts`.
+* Components receive data via props; no hard-coded copy in components (except labels).
+
+## Routing
+
+* Vite: react-router with lazy routes.
+* Next: use app router segments with `generateMetadata`.
+
+## Environment
+
+* Never commit secrets.
+* Create `.env.example` with placeholders if API keys added later.
+
+## Testing Checklist (before merge)
+
+* Responsive screenshots (sm/md/lg).
+* Lighthouse report included.
+* Form validation checks (happy + error paths).
